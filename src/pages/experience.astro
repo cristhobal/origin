@@ -1,6 +1,13 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { experiences } from "@/features/experience/data";
+import { STATIC_PAGES_CACHE_CONTROL } from "@/shared/config/cache";
+
+// Se renderiza en el servidor para que llegue ya en el idioma de cada visita.
+export const prerender = false;
+Astro.response.headers.set("Cache-Control", STATIC_PAGES_CACHE_CONTROL);
+
+const { t, tData, href } = Astro.locals.i18n;
 
 const breadcrumbJsonLd = {
   "@context": "https://schema.org",
@@ -13,7 +20,7 @@ const breadcrumbJsonLd = {
 ---
 
 <BaseLayout
-  title="Experience"
+  title={t("experience.title")}
   description="Career history of Cristhobal Canales — Fullstack Developer from Chile. 6 roles in public institutions and private companies, building web systems, administrative platforms and FiveM scripts."
   canonicalPath="/experience"
 >
@@ -21,15 +28,13 @@ const breadcrumbJsonLd = {
 
   <!-- Page header -->
   <div class="pb-5 sm:pb-7 border-b border-neutral-200 dark:border-neutral-800 fade-down-section" style="--delay: 0ms">
-    <nav class="flex items-center gap-1.5 text-xs text-neutral-400 dark:text-neutral-600 mb-3 sm:mb-4 font-mono" aria-label="Breadcrumb">
-      <a href="/" class="hover:text-neutral-600 dark:hover:text-neutral-400 transition-colors duration-150" aria-label="Home">~</a>
+    <nav class="flex items-center gap-1.5 text-xs text-neutral-400 dark:text-neutral-600 mb-3 sm:mb-4 font-mono" aria-label={t("nav.breadcrumb")}>
+      <a href={href("/")} class="hover:text-neutral-600 dark:hover:text-neutral-400 transition-colors duration-150" aria-label={t("nav.home_label")}>~</a>
       <span aria-hidden="true">/</span>
-      <span aria-current="page" data-i18n="nav.experience">experience</span>
+      <span aria-current="page">{t("nav.experience")}</span>
     </nav>
-    <h1 class="text-2xl sm:text-3xl font-bold tracking-tight" data-i18n="experience.title">Experience</h1>
-    <p class="mt-1.5 text-sm text-neutral-500 dark:text-neutral-400 leading-relaxed" data-i18n="experience.subtitle">
-      A look at my professional journey — the roles, projects, and challenges that have shaped my approach to development.
-    </p>
+    <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">{t("experience.title")}</h1>
+    <p class="mt-1.5 text-sm text-neutral-500 dark:text-neutral-400 leading-relaxed">{t("experience.subtitle")}</p>
   </div>
 
   <!-- Timeline -->
@@ -50,9 +55,7 @@ const breadcrumbJsonLd = {
 
             <!-- Date -->
             <div class="flex h-3 items-center self-center">
-              <time class="font-mono text-xs font-normal leading-none text-neutral-600 dark:text-neutral-400" data-i18n={`${translationKey}.period`}>
-                {exp.period}
-              </time>
+              <time class="font-mono text-xs font-normal leading-none text-neutral-600 dark:text-neutral-400">{tData(`${translationKey}.period`, exp.period)}</time>
             </div>
 
             <!-- Line -->
@@ -65,9 +68,7 @@ const breadcrumbJsonLd = {
             <!-- Content -->
             <div class:list={["mt-2", isLast ? "pb-0" : "pb-7 sm:pb-9"]}>
               <div class="flex flex-col space-y-1">
-                <h3 class="text-base sm:text-lg font-semibold tracking-tight text-gray-900 dark:text-white" data-i18n={`${translationKey}.role`}>
-                  {exp.role}
-                </h3>
+                <h3 class="text-base sm:text-lg font-semibold tracking-tight text-gray-900 dark:text-white">{tData(`${translationKey}.role`, exp.role)}</h3>
 
                 {exp.companyUrl ? (
                   <a
@@ -76,7 +77,7 @@ const breadcrumbJsonLd = {
                     rel="noopener"
                     class="group flex w-max items-center text-pretty text-sm font-medium text-neutral-500 transition-colors duration-150 hover:text-black dark:text-neutral-400 dark:hover:text-white"
                   >
-                    <span data-i18n={`${translationKey}.company`}>{exp.company}</span>
+                    <span>{tData(`${translationKey}.company`, exp.company)}</span>
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       width="12"
@@ -94,13 +95,11 @@ const breadcrumbJsonLd = {
                     </svg>
                   </a>
                 ) : (
-                  <p class="text-sm font-medium text-neutral-500 dark:text-neutral-400" data-i18n={`${translationKey}.company`}>{exp.company}</p>
+                  <p class="text-sm font-medium text-neutral-500 dark:text-neutral-400">{tData(`${translationKey}.company`, exp.company)}</p>
                 )}
               </div>
 
-              <p class="mt-2 sm:mt-3 text-pretty text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed" data-i18n={`${translationKey}.desc`}>
-                {exp.description}
-              </p>
+              <p class="mt-2 sm:mt-3 text-pretty text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">{tData(`${translationKey}.desc`, exp.description)}</p>
             </div>
           </li>
         );
@@ -109,8 +108,8 @@ const breadcrumbJsonLd = {
   </ol>
 
   <!-- Footer note -->
-  <p class="text-xs text-neutral-400 dark:text-neutral-600 text-right fade-down-section" data-i18n="experience.count" data-i18n-vars={JSON.stringify({ count: experiences.length })} style="--delay: 200ms">
-    {experiences.length} positions in total
+  <p class="text-xs text-neutral-400 dark:text-neutral-600 text-right fade-down-section" style="--delay: 200ms">
+    {t("experience.count", { count: experiences.length })}
   </p>
 
 </BaseLayout>

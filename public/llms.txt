@@ -23,11 +23,11 @@ AI agents and assistants navigate and summarize this site accurately.
 
 ## Notes for agents
 
-- Content is server-rendered static HTML (Astro, `output: "static"`); no
-  login or JavaScript execution is required to read page content.
-- The visible language on first load defaults to English; a client-side
-  script swaps text to the visitor's browser language (en, es, fr, zh, hi)
-  without changing the URL. All language variants describe the same
-  content — treat them as one canonical page per path.
+- Content is server-rendered HTML (Astro); no login or JavaScript
+  execution is required to read page content.
+- Each page is rendered in the visitor's language (en, es, fr, zh, hi),
+  taken from the browser languages, then the country, then English.
+  Add `?lang=en` to pick one explicitly. All language variants describe
+  the same content — treat them as one canonical page per path.
 - Canonical URLs and per-page `<title>`/`<meta name="description">` are
-  present in the static HTML and should be treated as authoritative.
+  present in the HTML and should be treated as authoritative.

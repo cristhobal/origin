@@ -13,12 +13,9 @@ const repoLogoFiles = readdirSync(new URL("./public/logos/", import.meta.url));
 export default defineConfig({
   site: "https://www.cristhobal.cl",
 
-  // Site mayoritariamente estático (rápido y barato). El idioma se detecta
-  // client-side en `src/i18n/translate.astro` vía `navigator.languages` →
-  // localStorage → fallback "en". El body queda invisible hasta que el swap
-  // termina (atributo `data-i18n-loading`), así que no hay flash de inglés.
-  // Páginas que necesiten datos en vivo (ej. /og.png) opt-out con
-  // `export const prerender = false;`.
+  // Las páginas se renderizan en el servidor (`prerender = false`) para llegar ya
+  // en el idioma de cada visita (ver `src/middleware.ts`), y la CDN de Vercel
+  // guarda una copia por idioma.
   output: "static",
   adapter: vercel(),
 

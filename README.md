@@ -36,7 +36,7 @@ Built with Astro 6, React 19, and TypeScript. Deployed on Vercel.
 
 - **Auto-synced GitHub projects** — repositories are fetched from GitHub on the server and published on the home page and `/projects`
 - **Live GitHub data** — home and `/projects` reflect repository changes within about a minute (SSR with a short CDN cache)
-- **Static-first** — most pages are prerendered at build time for instant load speeds
+- **Five languages** — English, Spanish, French, Chinese and Hindi, rendered on the server from the visitor's choice, browser languages or country
 - **Dark mode** — full dark/light support via CSS variables
 - **SEO ready** — sitemap, dynamically generated Open Graph image, `robots.txt`, and JSON-LD schema
 - **Unit testing** — Vitest test suite with v8 code coverage
@@ -96,14 +96,23 @@ The project follows a **feature-oriented architecture** (Screaming Architecture)
 │   │       ├── data.ts                 # Technology registry with inline SVGs
 │   │       └── types.ts                # Technology interface
 │   │
+│   ├── i18n/
+│   │   ├── components/                 # Language menu and saved-choice script
+│   │   ├── dictionaries/               # One file per language; English is the reference
+│   │   ├── context.ts                  # What pages read from Astro.locals.i18n
+│   │   ├── locale.ts                   # Language detection
+│   │   └── translator.ts               # Typed t() helper
+│   │
+│   ├── middleware.ts                   # Resolves the language of each request
+│   │
 │   ├── layouts/
 │   │   ├── BaseLayout.astro            # Base layout (head, fonts, SEO)
 │   │   └── HomeLayout.astro            # Home layout with sections and animations
 │   │
 │   ├── pages/
-│   │   ├── index.astro                 # Home page (SSG)
-│   │   ├── projects.astro              # Projects — SSG, GitHub data fetched at build time
-│   │   ├── experience.astro            # Work experience (SSG)
+│   │   ├── index.astro                 # Home page (SSR + CDN cache)
+│   │   ├── projects.astro              # Projects (SSR + CDN cache)
+│   │   ├── experience.astro            # Work experience (SSR + long CDN cache)
 │   │   └── og.png.ts                   # Dynamic Open Graph image generation
 │   │
 │   └── shared/                         # Reusable code across features
@@ -143,9 +152,15 @@ The project follows a **feature-oriented architecture** (Screaming Architecture)
 
 The site uses a hybrid rendering model configured in `astro.config.mjs`:
 
-- **SSG** — the experience page. Prerendered at build time.
 - **SSR + CDN cache** — home and `/projects`. GitHub is queried on the server and Vercel's CDN keeps each render for 60 seconds (`s-maxage=60, stale-while-revalidate=600`, see `src/shared/config/cache.ts`), so a new repository, description or website URL shows up within about a minute, without a redeploy.
+- **SSR + long CDN cache** — `/experience`. It only changes with a deploy, which clears the cache.
 - **SSR** — `/og.png`, the dynamic Open Graph image endpoint.
+
+### Languages
+
+The language is `?lang=` in the URL (set by the header menu and remembered by the browser), then `Accept-Language`, then the visitor's country, then English. Detected languages are cached per `Accept-Language` and country through `Vary`; the explicit choice lives in the URL because Vercel doesn't cache responses that vary on `Cookie`.
+
+`npm run build` fails if a dictionary in `src/i18n/dictionaries` is missing a key or a `{variable}`.
 
 ---
 
