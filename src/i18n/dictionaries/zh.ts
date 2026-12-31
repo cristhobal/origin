@@ -47,6 +47,8 @@ export const zh: Dictionary = {
   "repo.fgmt.desc": "直接在浏览器中将一张图片拆分到多张可打印的纸上，并导出为 PDF。",
   "repo.drmn.desc":
     "为 Windows 10/11 文件夹设置密码保护：内容采用 AES-256 加密，其他任何应用都无法读取。集成在文件资源管理器中，打开文件夹前要求输入密码，一键即可重新锁定。双击即可安装，支持 x64、ARM64 和 32 位电脑，提供 5 种语言。",
+  "repo.rankly.desc":
+    "电影、剧集、动漫和游戏梯度榜（Tier List）制作工具。搜索封面，拖到对应等级，然后下载图片或分享链接。提供 5 种语言。",
 
   "experience.title": "经历",
   "experience.subtitle": "我的职业生涯和亮点。",

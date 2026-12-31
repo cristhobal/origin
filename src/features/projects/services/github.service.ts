@@ -606,6 +606,12 @@ const REPO_LOGOS: Record<string, string> = {
 <rect x="18" y="18" width="9" height="9" rx="1.5" opacity=".45"/>
 </svg>
 `,
+  rankly: `<svg width="14" height="14" viewBox="0 0 30 28" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+<rect width="30" height="7.5" rx="2.5"/>
+<rect y="10.25" width="22" height="7.5" rx="2.5" opacity=".65"/>
+<rect y="20.5" width="14" height="7.5" rx="2.5" opacity=".4"/>
+</svg>
+`,
   // "mi-repo": "https://cdn.example.com/logo.png",
 };
 
