@@ -6,7 +6,7 @@
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { projects as staticProjects } from "@/features/projects/data";
 import { GITHUB_USERNAME } from "@/shared/config/site";
-import { fetchGitHubProjects, HIDDEN_REPOS } from "@/features/projects/services/github.service";
+import { getGitHubProjects, HIDDEN_REPOS } from "@/features/projects/services/github.service";
 import { getTagIcon, scopeSvg } from "@/shared/icons";
 import LanguagesBar from "@/features/projects/components/LanguagesBar.astro";
 import { PrivateRepoPreview } from "@/features/projects/components/PrivateRepoPreview";
@@ -17,10 +17,12 @@ import { GITHUB_PAGES_CACHE_CONTROL } from "@/shared/config/cache";
 export const prerender = false;
 Astro.response.headers.set("Cache-Control", GITHUB_PAGES_CACHE_CONTROL);
 
+const { t, tData, href } = Astro.locals.i18n;
+
 // Trae repos de GitHub y combina con los proyectos estáticos
 let ghProjects = [];
 try {
-  ghProjects = await fetchGitHubProjects(GITHUB_USERNAME);
+  ghProjects = await getGitHubProjects(GITHUB_USERNAME);
 } catch (e) {
   console.error("[projects.astro] No se pudieron cargar los repos de GitHub:", e);
 }
@@ -48,7 +50,7 @@ const breadcrumbJsonLd = {
 ---
 
 <BaseLayout
-  title="Projects"
+  title={t("projects.title")}
   description="Projects by Cristhobal Canales — open-source and private work in Astro, React, TypeScript and Node.js. Includes reservation systems, administrative platforms and custom FiveM scripts."
   canonicalPath="/projects"
 >
@@ -56,15 +58,13 @@ const breadcrumbJsonLd = {
 
   <!-- Page header -->
   <div class="pb-5 sm:pb-7 border-b border-neutral-200 dark:border-neutral-800 fade-down-section" style="--delay: 0ms">
-    <nav class="flex items-center gap-1.5 text-xs text-neutral-400 dark:text-neutral-600 mb-3 sm:mb-4 font-mono" aria-label="Breadcrumb">
-      <a href="/" class="hover:text-neutral-600 dark:hover:text-neutral-400 transition-colors duration-150" aria-label="Home">~</a>
+    <nav class="flex items-center gap-1.5 text-xs text-neutral-400 dark:text-neutral-600 mb-3 sm:mb-4 font-mono" aria-label={t("nav.breadcrumb")}>
+      <a href={href("/")} class="hover:text-neutral-600 dark:hover:text-neutral-400 transition-colors duration-150" aria-label={t("nav.home_label")}>~</a>
       <span aria-hidden="true">/</span>
-      <span aria-current="page" data-i18n="nav.projects">projects</span>
+      <span aria-current="page">{t("nav.projects")}</span>
     </nav>
-    <h1 class="text-2xl sm:text-3xl font-bold tracking-tight" data-i18n="projects.title">Projects</h1>
-    <p class="mt-1.5 text-sm text-neutral-500 dark:text-neutral-400 leading-relaxed" data-i18n="projects.subtitle">
-      A selection of projects I've built and contributed to over the years.
-    </p>
+    <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">{t("projects.title")}</h1>
+    <p class="mt-1.5 text-sm text-neutral-500 dark:text-neutral-400 leading-relaxed">{t("projects.subtitle")}</p>
   </div>
 
   <!-- Search -->
@@ -86,8 +86,8 @@ const breadcrumbJsonLd = {
     </svg>
     <input
       type="text"
-      placeholder="Search projects…"
-      data-i18n="projects.search"
+      placeholder={t("projects.search")}
+      aria-label={t("projects.search")}
       id="project-search"
       class="w-full rounded-[5px] border border-neutral-200 dark:border-neutral-800 bg-transparent pl-9 pr-4 py-2 text-sm placeholder:text-neutral-400 dark:placeholder:text-neutral-600 focus:outline-none focus:border-neutral-400 dark:focus:border-neutral-600 transition-colors"
     />
@@ -98,16 +98,18 @@ const breadcrumbJsonLd = {
       <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mb-3 text-neutral-300 dark:text-neutral-700">
         <path d="M3 3h18v18H3z" rx="2"/><path d="M9 9h6M9 13h4"/>
       </svg>
-      <p class="text-sm font-medium text-neutral-500 dark:text-neutral-400">No projects found</p>
-      <p class="mt-1 text-xs text-neutral-400 dark:text-neutral-600">Nothing here yet — check back soon.</p>
+      <p class="text-sm font-medium text-neutral-500 dark:text-neutral-400">{t("projects.empty_title")}</p>
+      <p class="mt-1 text-xs text-neutral-400 dark:text-neutral-600">{t("projects.empty_description")}</p>
     </div>
   ) : (
   <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 fade-down-section" style="--delay: 200ms">
     {
-      projects.map((project, projectIdx) => (
+      projects.map((project, projectIdx) => {
+        const description = tData(`repo.${project.name}.desc`, project.description);
+        return (
         <div class="card group relative rounded-[6px] p-px overflow-hidden border border-border"
           data-search-name={project.name.toLowerCase()}
-          data-search-desc={(project.description || "").toLowerCase()}
+          data-search-desc={`${description} ${project.description}`.toLowerCase()}
           data-search-tags={((project.languages ? Object.keys(project.languages).join(" ") : "") + " " + project.tags.map(t => t.name).join(" ")).toLowerCase()}
         >
           <div class="glow absolute inset-0 pointer-events-none"></div>
@@ -153,11 +155,11 @@ const breadcrumbJsonLd = {
                 <div class="flex items-center gap-2 flex-shrink-0 ml-2">
                   {project.isPrivate ? (
                     <span class="cursor-default text-[10px] px-2 py-0.5 rounded border border-border text-muted-foreground whitespace-nowrap">
-                      Private
+                      {t("projects.private")}
                     </span>
                   ) : (
                     <span class="cursor-default text-[10px] px-2 py-0.5 rounded border border-border text-muted-foreground whitespace-nowrap">
-                      Public
+                      {t("projects.public")}
                     </span>
                   )}
                   {project.githubUrl ? (
@@ -165,7 +167,7 @@ const breadcrumbJsonLd = {
                       href={project.githubUrl}
                       target="_blank"
                       rel="noopener"
-                      aria-label={`View ${project.name} on GitHub`}
+                      aria-label={t("projects.view_on_github", { name: project.name })}
                       class="transition-opacity opacity-70 hover:opacity-100"
                     >
                       <svg viewBox="0 0 256 250" fill="currentColor" width="20" height="16">
@@ -183,8 +185,8 @@ const breadcrumbJsonLd = {
               </div>
 
               <!-- Description -->
-              <p class="line-clamp-2 text-sm text-muted-foreground" data-i18n={`repo.${project.name}.desc`} data-i18n-title title={project.description}>
-                {project.description}
+              <p class="line-clamp-2 text-sm text-muted-foreground" title={description}>
+                {description}
               </p>
 
               <!-- Language bar (cuando hay datos de lenguajes) -->
@@ -214,15 +216,16 @@ const breadcrumbJsonLd = {
             </div>
           </div>
         </div>
-      ))
+        );
+      })
     }
   </div>
   )}
 
   <!-- Footer note -->
   {projects.length > 0 && (
-      <p class="text-xs text-neutral-400 dark:text-neutral-600 text-right fade-down-section" id="project-count" data-i18n="projects.count" data-i18n-vars={JSON.stringify({ count: projects.length })} style="--delay: 300ms">
-        {projects.length} projects in total
+      <p class="text-xs text-neutral-400 dark:text-neutral-600 text-right fade-down-section" id="project-count" data-filtered={t("projects.filtered", { visible: "{visible}", total: projects.length })} style="--delay: 300ms">
+        {t("projects.count", { count: projects.length })}
       </p>
   )}
 
@@ -234,29 +237,6 @@ const breadcrumbJsonLd = {
 
 <script is:inline>
   document.addEventListener("DOMContentLoaded", () => {
-    const countMessages = {
-      en: {
-        total: "{count} projects in total",
-        filtered: "{visible} of {total} projects",
-      },
-      es: {
-        total: "{count} proyectos en total",
-        filtered: "{visible} de {total} proyectos",
-      },
-      fr: {
-        total: "{count} projets au total",
-        filtered: "{visible} sur {total} projets",
-      },
-      zh: {
-        total: "共 {count} 个项目",
-        filtered: "{visible} / {total} 个项目",
-      },
-      hi: {
-        total: "कुल {count} परियोजनाएं",
-        filtered: "{total} में से {visible} परियोजनाएं",
-      },
-    };
-
     document.querySelectorAll(".card").forEach((card) => {
       card.addEventListener("mousemove", (e) => {
         const rect = card.getBoundingClientRect();
@@ -268,18 +248,7 @@ const breadcrumbJsonLd = {
     const search = document.getElementById("project-search");
     const cards = document.querySelectorAll("[data-search-name]");
     const count = document.getElementById("project-count");
-    const getLang = () => {
-      const lang = (document.documentElement.lang || "en").split("-")[0];
-      return countMessages[lang] ? lang : "en";
-    };
-    const renderCount = (visible, total, hasQuery) => {
-      const messages = countMessages[getLang()];
-      const template = hasQuery ? messages.filtered : messages.total;
-      return template
-        .replace("{visible}", String(visible))
-        .replace("{total}", String(total))
-        .replace("{count}", String(total));
-    };
+    const total = count?.textContent;
 
     if (!search || !cards.length) return;
 
@@ -299,7 +268,9 @@ const breadcrumbJsonLd = {
         }
       });
       if (count) {
-        count.textContent = renderCount(visible, cards.length, Boolean(q));
+        count.textContent = q
+          ? count.dataset.filtered.replace("{visible}", String(visible))
+          : total;
       }
     }
 

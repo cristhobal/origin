@@ -4,14 +4,8 @@ import { Meteors } from "@/shared/ui/meteors";
 import { METEORS_ENABLED } from "@/shared/config/site";
 import Header from "@/shared/components/Header.astro";
 import Footer from "@/shared/components/Footer.astro";
-import Translate from "@/i18n/translate.astro";
+import RestoreLocale from "@/i18n/components/RestoreLocale.astro";
 import { PageScrollArea } from "@/shared/components/PageScrollArea";
-
-// Note: this site is `output: "static"`. The `<html lang>` defaults to "en"
-// at build time and is updated client-side by `translate.astro` (which
-// detects the user's language via localStorage → navigator.languages →
-// fallback "en"). The body is hidden via `data-i18n-loading` until the swap
-// finishes so the user never sees the English defaults flash.
 
 export interface Props {
   title?: string;
@@ -24,6 +18,7 @@ const {
   description = "Cristhobal Canales — Fullstack Web Developer from Chile. Building web systems for public institutions, modern UIs and custom FiveM scripts with Astro, React, TypeScript and Node.js.",
   canonicalPath = Astro.url.pathname,
 } = Astro.props;
+const { locale, t } = Astro.locals.i18n;
 
 const siteUrl = "https://www.cristhobal.cl";
 const canonicalURL = new URL(canonicalPath, siteUrl).href;
@@ -34,7 +29,7 @@ const fullTitle =
 ---
 
 <!doctype html>
-<html lang="en" data-i18n-loading>
+<html lang={locale}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -55,13 +50,7 @@ const fullTitle =
       })();
     </script>
 
-    <style is:global>
-      /* Keeps body invisible until translate.astro has run, so the user
-       * never sees the SSR'd English text before it's swapped to their
-       * preferred language. Removed at the end of the inline translate
-       * script. */
-      html[data-i18n-loading] body { visibility: hidden; }
-    </style>
+    <RestoreLocale />
 
     <!-- Favicon — un conjunto sin duplicados para todos los contextos -->
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
@@ -124,8 +113,7 @@ const fullTitle =
     <a
       href="#main-content"
       class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-100 focus:rounded-md focus:border focus:border-border focus:bg-background focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:text-foreground"
-      data-i18n="a11y.skip_to_content"
-      >Skip to content</a
+      >{t("a11y.skip_to_content")}</a
     >
     <div class="fixed inset-0 z-60 pointer-events-none flex justify-center">
       <div class="relative w-full max-w-4xl overflow-hidden">
@@ -147,7 +135,6 @@ const fullTitle =
 
       <Footer />
     </PageScrollArea>
-  <Translate />
   </body>
 
   <script is:inline>

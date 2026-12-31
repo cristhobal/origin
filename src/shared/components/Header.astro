@@ -1,3 +1,9 @@
+---
+import LanguageMenu from "@/i18n/components/LanguageMenu.astro";
+
+const { t, href } = Astro.locals.i18n;
+---
+
 <header
   class="sticky top-0 z-50 w-full py-3 sm:py-4 bg-background backdrop-blur-sm text-foreground border-b border-transparent"
   role="banner"
@@ -5,8 +11,8 @@
   <div class="max-w-4xl mx-auto flex items-center justify-between">
     <!-- Brand / Nombre -->
     <a
-      href="/"
-      aria-label="Cristhobal Canales — home"
+      href={href("/")}
+      aria-label={`Cristhobal Canales — ${t("nav.home_label")}`}
       class="text-sm sm:text-base flex items-center space-x-2 font-semibold tracking-tight text-foreground/75 transition-colors duration-150 hover:text-foreground"
     >
       cristhobal.cl
@@ -14,7 +20,7 @@
 
     <!-- Navegación: redes sociales + toggle tema -->
     <nav
-      aria-label="Social links and settings"
+      aria-label={t("nav.settings")}
       class="flex items-center gap-0.5 sm:gap-1"
     >
       <!-- LinkedIn -->
@@ -61,8 +67,7 @@
       <span
         role="link"
         aria-disabled="true"
-        title="Discord"
-        data-i18n-attr="header.discord_unavailable"
+        title={t("header.discord_unavailable")}
         class="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-[5px] text-sm font-medium opacity-40 cursor-not-allowed transition-all duration-150"
       >
         <svg
@@ -75,12 +80,13 @@
         >
       </span>
 
+      <LanguageMenu />
+
       <!-- Toggle Theme -->
       <button
         id="theme-toggle"
-        title="Cambiar tema"
-        aria-label="Toggle theme"
-        data-i18n-attr="a11y.theme_toggle"
+        title={t("a11y.theme_toggle")}
+        aria-label={t("a11y.theme_toggle")}
         type="button"
         class="cursor-pointer inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-[5px] text-sm font-medium opacity-70 transition-all duration-150 hover:opacity-100 hover:bg-neutral-200 hover:text-neutral-900 dark:hover:bg-neutral-800 dark:hover:text-neutral-50 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-neutral-500 dark:focus-visible:ring-neutral-700"
       >

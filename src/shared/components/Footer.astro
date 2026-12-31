@@ -1,4 +1,5 @@
 ---
+const { t } = Astro.locals.i18n;
 const year = new Date().getFullYear();
 ---
 
@@ -10,10 +11,10 @@ const year = new Date().getFullYear();
     <div
       class="flex flex-col sm:flex-row items-center justify-between gap-1 text-xs sm:text-sm text-muted-foreground"
     >
-      <p class="tracking-tight font-medium" data-i18n="footer.tagline">Build. Break. Improve. Create.</p>
+      <p class="tracking-tight font-medium">{t("footer.tagline")}</p>
       <p class="opacity-60">
         &copy; {year} Cristhobal Canales. |
-        <span data-i18n="footer.inspired">Inspired by</span>
+        <span>{t("footer.inspired")}</span>
         <a
           href="https://pheralb.dev/"
           target="_blank"

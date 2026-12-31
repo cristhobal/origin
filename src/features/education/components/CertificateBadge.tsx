@@ -6,11 +6,17 @@ import { AnimatePresence, motion } from "motion/react";
 import { BadgeCheck, X } from "lucide-react";
 
 interface Props {
-  name: string;
   certificateUrl: string;
+  /** Textos ya traducidos en el servidor. */
+  labels: {
+    title: string;
+    view: string;
+    verified: string;
+    close: string;
+  };
 }
 
-export function CertificateBadge({ name, certificateUrl }: Props) {
+export function CertificateBadge({ certificateUrl, labels }: Props) {
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -21,9 +27,7 @@ export function CertificateBadge({ name, certificateUrl }: Props) {
 
   useEffect(() => {
     // El nombre de la carrera (<h3>) vive fuera de esta isla React, en el
-    // Astro que la envuelve, para que translate.astro (que traduce vía
-    // data-i18n directamente en el DOM) no choque con la hidratación de
-    // React. Lo hacemos clickeable también, pero SIN pisar el rol del
+    // Astro que la envuelve. Lo hacemos clickeable también, pero SIN pisar el rol del
     // <h3> con role="button" (eso le quita su semántica de heading y
     // rompe la navegación por encabezados de lectores de pantalla y
     // agentes de IA — falla el audit "ARIA role should be appropriate
@@ -43,7 +47,7 @@ export function CertificateBadge({ name, certificateUrl }: Props) {
     button.style.font = "inherit";
     button.style.color = "inherit";
     button.style.textAlign = "inherit";
-    button.title = "Ver certificado";
+    button.title = labels.view;
     while (heading.firstChild) button.appendChild(heading.firstChild);
     heading.appendChild(button);
 
@@ -52,7 +56,7 @@ export function CertificateBadge({ name, certificateUrl }: Props) {
     return () => {
       button.removeEventListener("click", onClick);
     };
-  }, []);
+  }, [labels.view]);
 
   useEffect(() => {
     if (!open) return;
@@ -90,7 +94,7 @@ export function CertificateBadge({ name, certificateUrl }: Props) {
                 exit={{ opacity: 0 }}
                 role="dialog"
                 aria-modal="true"
-                aria-label={`Certificado: ${name}`}
+                aria-label={labels.title}
               >
                 <motion.div
                   className="absolute inset-0 bg-black/60 backdrop-blur-sm"
@@ -109,8 +113,8 @@ export function CertificateBadge({ name, certificateUrl }: Props) {
                   <button
                     type="button"
                     onClick={() => setOpen(false)}
-                    aria-label="Cerrar"
-                    title="Cerrar"
+                    aria-label={labels.close}
+                    title={labels.close}
                     className="absolute right-3 top-3 z-20 rounded-full bg-white/90 p-1.5 text-neutral-700 shadow-md backdrop-blur-sm hover:bg-white hover:text-black dark:bg-neutral-800/90 dark:text-neutral-300 dark:hover:bg-neutral-800 dark:hover:text-white"
                   >
                     <X size={18} />
@@ -118,7 +122,7 @@ export function CertificateBadge({ name, certificateUrl }: Props) {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={certificateUrl}
-                    alt={`Certificado: ${name}`}
+                    alt={labels.title}
                     className="block max-h-[95vh] max-w-[95vw] object-contain"
                   />
                 </motion.div>
@@ -135,8 +139,8 @@ export function CertificateBadge({ name, certificateUrl }: Props) {
         ref={triggerRef}
         type="button"
         onClick={() => setOpen(true)}
-        aria-label={`Ver certificado de ${name}`}
-        title="Certificado verificado"
+        aria-label={`${labels.view} — ${labels.title}`}
+        title={labels.verified}
         className="inline-flex shrink-0 items-center text-blue-500 transition-colors hover:text-blue-600 dark:text-blue-400 dark:hover:text-blue-300"
       >
         <BadgeCheck size={16} />
