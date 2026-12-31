@@ -57,6 +57,8 @@ export const en = {
     "Split an image across multiple printable sheets and export a PDF, right in the browser.",
   "repo.drmn.desc":
     "Password-protect Windows 10/11 folders: contents are encrypted with AES-256 and unreadable by any other app. Built into File Explorer, it asks for the password before opening the folder and relocks it with one click. Installs with a double-click on x64, ARM64 and 32-bit PCs, in 5 languages.",
+  "repo.rankly.desc":
+    "Tier list maker for movies, series, anime and video games. Search the covers, drag them into tiers, then download the image or share a link. In 5 languages.",
 
   "experience.title": "Experience",
   "experience.subtitle":

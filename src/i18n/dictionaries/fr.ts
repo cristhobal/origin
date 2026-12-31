@@ -60,6 +60,8 @@ export const fr: Dictionary = {
     "Découpez une image sur plusieurs feuilles imprimables et exportez-la en PDF, directement dans le navigateur.",
   "repo.drmn.desc":
     "Protégez vos dossiers Windows 10/11 par mot de passe : leur contenu est chiffré en AES-256 et illisible par toute autre application. Intégré à l'Explorateur de fichiers, il demande le mot de passe avant d'ouvrir le dossier et le reverrouille en un clic. S'installe d'un double-clic sur les PC x64, ARM64 et 32 bits, en 5 langues.",
+  "repo.rankly.desc":
+    "Créateur de tier lists de films, séries, animés et jeux vidéo. Cherchez les affiches, glissez-les dans chaque niveau, puis téléchargez l'image ou partagez un lien. En 5 langues.",
 
   "experience.title": "Expérience",
   "experience.subtitle": "Mon parcours professionnel et les faits marquants de ma carrière.",

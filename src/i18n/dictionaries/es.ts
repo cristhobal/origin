@@ -60,6 +60,8 @@ export const es: Dictionary = {
     "Divide una imagen en varias hojas imprimibles y expórtala como PDF, directamente en el navegador.",
   "repo.drmn.desc":
     "Protege carpetas de Windows 10/11 con contraseña: su contenido se cifra con AES-256 y ninguna otra app puede leerlo. Integrado en el Explorador de archivos, pide la contraseña antes de abrir la carpeta y la vuelve a bloquear con un clic. Se instala con doble clic en equipos x64, ARM64 y de 32 bits, en 5 idiomas.",
+  "repo.rankly.desc":
+    "Creador de tier lists de películas, series, anime y videojuegos. Busca las carátulas, arrástralas a cada nivel y descarga la imagen o comparte un enlace. En 5 idiomas.",
 
   "experience.title": "Experiencia",
   "experience.subtitle": "Mi trayectoria profesional y lo más destacado de mi carrera.",
