@@ -8,9 +8,6 @@ export const en = {
   "nav.home_label": "Home",
   "nav.breadcrumb": "Breadcrumb",
   "nav.settings": "Social links and settings",
-  "nav.language": "Language",
-
-  "header.discord_unavailable": "Unavailable",
 
   "a11y.skip_to_content": "Skip to content",
   "a11y.theme_toggle": "Toggle theme",

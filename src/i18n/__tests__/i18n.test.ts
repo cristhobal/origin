@@ -58,23 +58,9 @@ describe("detectLocale()", () => {
 });
 
 describe("createI18n()", () => {
-  const spanish = new Headers({ "accept-language": "es" });
-  const at = (path: string) => createI18n(new URL(path, "https://example.com"), spanish);
-
-  it("uses the language from the URL and keeps it in links", () => {
-    const i18n = at("/projects?lang=fr");
-    expect([i18n.locale, i18n.isExplicit]).toEqual(["fr", true]);
-    expect(i18n.href("/experience")).toBe("/experience?lang=fr");
-  });
-
-  it("ignores unknown languages and leaves links clean", () => {
-    const i18n = at("/projects?lang=xx");
-    expect([i18n.locale, i18n.isExplicit]).toEqual(["es", false]);
-    expect(i18n.href("/experience")).toBe("/experience");
-  });
-
   it("fills in variables and falls back to the original text", () => {
-    const { t, tData } = at("/");
+    const { locale, t, tData } = createI18n(new Headers({ "accept-language": "es" }));
+    expect(locale).toBe("es");
     expect(t("projects.count", { count: 3 })).toBe("3 proyectos en total");
     expect(tData("repo.unknown.desc", "From GitHub")).toBe("From GitHub");
   });

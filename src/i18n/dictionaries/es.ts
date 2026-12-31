@@ -9,9 +9,6 @@ export const es: Dictionary = {
   "nav.home_label": "Inicio",
   "nav.breadcrumb": "Ruta de navegación",
   "nav.settings": "Redes sociales y ajustes",
-  "nav.language": "Idioma",
-
-  "header.discord_unavailable": "No disponible",
 
   "a11y.skip_to_content": "Saltar al contenido",
   "a11y.theme_toggle": "Cambiar tema",
