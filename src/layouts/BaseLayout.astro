@@ -4,7 +4,6 @@ import { Meteors } from "@/shared/ui/meteors";
 import { METEORS_ENABLED } from "@/shared/config/site";
 import Header from "@/shared/components/Header.astro";
 import Footer from "@/shared/components/Footer.astro";
-import RestoreLocale from "@/i18n/components/RestoreLocale.astro";
 import { PageScrollArea } from "@/shared/components/PageScrollArea";
 
 export interface Props {
@@ -49,8 +48,6 @@ const fullTitle =
         }
       })();
     </script>
-
-    <RestoreLocale />
 
     <!-- Favicon — un conjunto sin duplicados para todos los contextos -->
     <link rel="icon" href="/favicon.ico" sizes="32x32" />

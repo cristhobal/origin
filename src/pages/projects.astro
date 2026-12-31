@@ -17,7 +17,7 @@ import { GITHUB_PAGES_CACHE_CONTROL } from "@/shared/config/cache";
 export const prerender = false;
 Astro.response.headers.set("Cache-Control", GITHUB_PAGES_CACHE_CONTROL);
 
-const { t, tData, href } = Astro.locals.i18n;
+const { t, tData } = Astro.locals.i18n;
 
 // Trae repos de GitHub y combina con los proyectos estáticos
 let ghProjects = [];
@@ -59,7 +59,7 @@ const breadcrumbJsonLd = {
   <!-- Page header -->
   <div class="pb-5 sm:pb-7 border-b border-neutral-200 dark:border-neutral-800 fade-down-section" style="--delay: 0ms">
     <nav class="flex items-center gap-1.5 text-xs text-neutral-400 dark:text-neutral-600 mb-3 sm:mb-4 font-mono" aria-label={t("nav.breadcrumb")}>
-      <a href={href("/")} class="hover:text-neutral-600 dark:hover:text-neutral-400 transition-colors duration-150" aria-label={t("nav.home_label")}>~</a>
+      <a href="/" class="hover:text-neutral-600 dark:hover:text-neutral-400 transition-colors duration-150" aria-label={t("nav.home_label")}>~</a>
       <span aria-hidden="true">/</span>
       <span aria-current="page">{t("nav.projects")}</span>
     </nav>

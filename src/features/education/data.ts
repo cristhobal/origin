@@ -1,9 +1,13 @@
+import type { ImageMetadata } from "astro";
+import analista from "./certificates/analista.webp";
+import ingenieria from "./certificates/ingenieria.webp";
+
 export interface Education {
   translationKey: string;
   degree: string;
   institution: string;
   period: string;
-  certificateUrl: string;
+  certificate: ImageMetadata;
 }
 
 export const education: Education[] = [
@@ -12,13 +16,13 @@ export const education: Education[] = [
     degree: "Ingeniero en Informática",
     institution: "Universidad Tecnológica de Chile, INACAP",
     period: "2023 – 2024",
-    certificateUrl: "/certificado_ingenieria.jpg",
+    certificate: ingenieria,
   },
   {
     translationKey: "edu.1",
     degree: "Técnico de Nivel Superior Analista Programador",
     institution: "Universidad Tecnológica de Chile, INACAP",
     period: "2019 – 2021",
-    certificateUrl: "/certificado_analista.jpg",
+    certificate: analista,
   },
 ];

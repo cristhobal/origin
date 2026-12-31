@@ -9,9 +9,6 @@ export const hi: Dictionary = {
   "nav.home_label": "होम",
   "nav.breadcrumb": "ब्रेडक्रंब",
   "nav.settings": "सोशल लिंक और सेटिंग्स",
-  "nav.language": "भाषा",
-
-  "header.discord_unavailable": "अनुपलब्ध",
 
   "a11y.skip_to_content": "सामग्री पर जाएं",
   "a11y.theme_toggle": "थीम बदलें",

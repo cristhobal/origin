@@ -6,7 +6,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { BadgeCheck, X } from "lucide-react";
 
 interface Props {
-  certificateUrl: string;
+  certificate: { src: string; width: number; height: number };
   /** Textos ya traducidos en el servidor. */
   labels: {
     title: string;
@@ -16,14 +16,28 @@ interface Props {
   };
 }
 
-export function CertificateBadge({ certificateUrl, labels }: Props) {
+export function CertificateBadge({ certificate, labels }: Props) {
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const preloadedRef = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
     setMounted(true);
   }, []);
+
+  useEffect(() => {
+    // Se descarga en segundo plano, sin competir con el resto de la página, para
+    // que el certificado ya esté listo cuando se abra el modal. La referencia
+    // evita que el navegador descarte la imagen mientras tanto.
+    const image = new Image();
+    image.fetchPriority = "low";
+    image.src = certificate.src;
+    image.decode().catch(() => {
+      /* Si falla, el modal la vuelve a pedir al abrirse. */
+    });
+    preloadedRef.current = image;
+  }, [certificate.src]);
 
   useEffect(() => {
     // El nombre de la carrera (<h3>) vive fuera de esta isla React, en el
@@ -104,7 +118,7 @@ export function CertificateBadge({ certificateUrl, labels }: Props) {
                   exit={{ opacity: 0 }}
                 />
                 <motion.div
-                  className="relative z-10 max-h-[95vh] max-w-[95vw] overflow-hidden rounded-xl bg-neutral-100 shadow-2xl dark:bg-neutral-950"
+                  className="relative z-10 max-h-[95vh] max-w-[95vw] overflow-hidden rounded-xl bg-white shadow-2xl"
                   initial={{ opacity: 0, scale: 0.95, y: 8 }}
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.95, y: 8 }}
@@ -121,9 +135,16 @@ export function CertificateBadge({ certificateUrl, labels }: Props) {
                   </button>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={certificateUrl}
+                    src={certificate.src}
                     alt={labels.title}
-                    className="block max-h-[95vh] max-w-[95vw] object-contain"
+                    width={certificate.width}
+                    height={certificate.height}
+                    decoding="sync"
+                    className="block h-auto"
+                    // Tamaño final desde el primer momento, aunque falte la imagen.
+                    style={{
+                      width: `min(95vw, ${(95 * certificate.width) / certificate.height}vh)`,
+                    }}
                   />
                 </motion.div>
               </motion.div>

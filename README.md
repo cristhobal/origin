@@ -36,7 +36,7 @@ Built with Astro 6, React 19, and TypeScript. Deployed on Vercel.
 
 - **Auto-synced GitHub projects** — repositories are fetched from GitHub on the server and published on the home page and `/projects`
 - **Live GitHub data** — home and `/projects` reflect repository changes within about a minute (SSR with a short CDN cache)
-- **Five languages** — English, Spanish, French, Chinese and Hindi, rendered on the server from the visitor's choice, browser languages or country
+- **Five languages** — English, Spanish, French, Chinese and Hindi, rendered on the server from the visitor's browser languages or country
 - **Dark mode** — full dark/light support via CSS variables
 - **SEO ready** — sitemap, dynamically generated Open Graph image, `robots.txt`, and JSON-LD schema
 - **Unit testing** — Vitest test suite with v8 code coverage
@@ -97,7 +97,6 @@ The project follows a **feature-oriented architecture** (Screaming Architecture)
 │   │       └── types.ts                # Technology interface
 │   │
 │   ├── i18n/
-│   │   ├── components/                 # Language menu and saved-choice script
 │   │   ├── dictionaries/               # One file per language; English is the reference
 │   │   ├── context.ts                  # What pages read from Astro.locals.i18n
 │   │   ├── locale.ts                   # Language detection
@@ -158,7 +157,7 @@ The site uses a hybrid rendering model configured in `astro.config.mjs`:
 
 ### Languages
 
-The language is `?lang=` in the URL (set by the header menu and remembered by the browser), then `Accept-Language`, then the visitor's country, then English. Detected languages are cached per `Accept-Language` and country through `Vary`; the explicit choice lives in the URL because Vercel doesn't cache responses that vary on `Cookie`.
+The language comes from `Accept-Language`, then the visitor's country, then English. Pages are cached per `Accept-Language` and country through `Vary`.
 
 `npm run build` fails if a dictionary in `src/i18n/dictionaries` is missing a key or a `{variable}`.
 

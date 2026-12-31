@@ -9,9 +9,6 @@ export const zh: Dictionary = {
   "nav.home_label": "首页",
   "nav.breadcrumb": "面包屑导航",
   "nav.settings": "社交链接和设置",
-  "nav.language": "语言",
-
-  "header.discord_unavailable": "不可用",
 
   "a11y.skip_to_content": "跳转到内容",
   "a11y.theme_toggle": "切换主题",

@@ -3,25 +3,7 @@ export type Locale = (typeof LOCALES)[number];
 
 export const DEFAULT_LOCALE: Locale = "en";
 
-/** Nombre de cada idioma escrito en ese mismo idioma. */
-export const LOCALE_NAMES: Record<Locale, string> = {
-  en: "English",
-  es: "Español",
-  fr: "Français",
-  zh: "中文",
-  hi: "हिन्दी",
-};
-
-/** Parámetro de la URL con el idioma elegido en el menú: `/projects?lang=fr`. */
-export const LOCALE_PARAM = "lang";
-
-/**
- * Dónde recuerda el navegador el idioma elegido. No se reutiliza la clave
- * antigua (`portfolio-lang`) porque ahí se guardaba también el detectado.
- */
-export const LOCALE_STORAGE_KEY = "portfolio-locale";
-
-/** Cabeceras que deciden el idioma cuando no viene en la URL. */
+/** Cabeceras que deciden el idioma. */
 export const LOCALE_HEADERS = "Accept-Language, X-Vercel-IP-Country";
 
 const COUNTRIES: Partial<Record<Locale, string[]>> = {
@@ -32,8 +14,8 @@ const COUNTRIES: Partial<Record<Locale, string[]>> = {
 };
 
 /** "es-CL" → "es"; `null` si el idioma no está disponible. */
-export function toLocale(tag: string | null | undefined): Locale | null {
-  const language = tag?.split("-")[0].toLowerCase();
+function toLocale(tag: string): Locale | null {
+  const language = tag.split("-")[0].toLowerCase();
   return LOCALES.find((locale) => locale === language) ?? null;
 }
 
@@ -52,7 +34,7 @@ function parseAcceptLanguage(header: string | null) {
 }
 
 /**
- * Detecta el idioma de una visita que todavía no eligió ninguno:
+ * Detecta el idioma de una visita:
  *   1. Los de su navegador, por preferencia.
  *   2. El del país desde el que se conecta.
  *   3. Inglés.
